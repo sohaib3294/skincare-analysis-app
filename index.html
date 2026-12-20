@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkinCare Analysis</title>
+<style>body{font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0;background:#fdf2f8}.card{background:#fff;padding:2rem;border-radius:16px;width:min(92vw,420px);box-shadow:0 10px 30px rgba(0,0,0,.1)}select,button{width:100%;padding:.7rem;margin:.4rem 0;border-radius:8px;border:1px solid #ddd}button{background:#db2777;color:#fff;border:0;cursor:pointer}</style></head>
+<body><main class="card"><h1>SkinCare Analysis</h1>
+<label>Skin type</label><select id="type"><option>Oily</option><option>Dry</option><option>Combination</option><option>Sensitive</option></select>
+<label>Main concern</label><select id="concern"><option>Acne</option><option>Dullness</option><option>Dark spots</option><option>Dryness</option></select>
+<label>Sun exposure</label><select id="sun"><option>Low</option><option>Medium</option><option>High</option></select>
+<button onclick="analyze()">Analyze My Skin</button><div id="out"></div></main>
+<script>
+function analyze(){const t=type.value,c=concern.value,s=sun.value;
+const cleanser={Oily:'gel cleanser with salicylic acid',Dry:'cream cleanser, no foam',Combination:'gentle foaming cleanser',Sensitive:'fragrance-free gentle cleanser'}[t];
+const treat={Acne:'niacinamide serum',Dullness:'vitamin C serum', 'Dark spots':'alpha arbutin serum',Dryness:'hyaluronic acid serum'}[c];
+out.innerHTML=`<h3>Your routine (${t} skin, ${c})</h3><ol><li>Cleanser: ${cleanser} (AM + PM)</li><li>Treatment: ${treat} (PM)</li><li>Moisturizer: ${t==='Dry'?'rich cream':'light gel moisturizer'}</li><li>Sunscreen SPF ${s==='High'?'50, reapply every 2 hours':'30 every morning'}</li></ol><p>Patch test new products. This is general guidance, not medical advice.</p>`;}
+</script></body></html>
